@@ -271,8 +271,8 @@ export default function Preloader({ onComplete }) {
 
   const handleSkip = () => {
     stopDrone();
-    if (audioCtxRef.current) {
-      try { audioCtxRef.current.close(); } catch { /* ignore */ }
+    if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+      audioCtxRef.current.close().catch(() => {});
     }
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
@@ -778,8 +778,8 @@ void main() {
         if (q >= 1) {
           phase = 'done';
           stopDrone();
-          if (audioCtxRef.current) {
-            try { audioCtxRef.current.close(); } catch { /* ignore */ }
+          if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+            audioCtxRef.current.close().catch(() => {});
           }
           onComplete();
           return;
@@ -814,8 +814,8 @@ void main() {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('keydown', handleKeyDown);
       stopDrone();
-      if (audioCtxRef.current) {
-        try { audioCtxRef.current.close(); } catch { /* ignore */ }
+      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+        audioCtxRef.current.close().catch(() => {});
       }
       if (renderer) renderer.dispose();
     };

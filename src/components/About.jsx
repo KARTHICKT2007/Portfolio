@@ -59,7 +59,7 @@ export default function About({ onOpenResume }) {
                 <GraduationCap size={17} className="glass-card-icon" />
               </div>
               <div className="glass-card-content">
-                <h4 className="glass-card-title">Education</h4>
+                <h3 className="glass-card-title">Education</h3>
                 <div className="glass-card-primary">{personalInfo.education.degree}</div>
                 <div className="glass-card-sub">{personalInfo.education.college}</div>
                 <div className="glass-card-sub">{personalInfo.education.institution}</div>
@@ -73,7 +73,7 @@ export default function About({ onOpenResume }) {
                 <Code2 size={17} className="glass-card-icon" />
               </div>
               <div className="glass-card-content">
-                <h4 className="glass-card-title">Skills</h4>
+                <h3 className="glass-card-title">Skills</h3>
                 <div className="glass-card-primary">React • JavaScript • SQL</div>
                 <div className="glass-card-sub">HTML • CSS • Oracle Cloud</div>
               </div>
@@ -85,7 +85,7 @@ export default function About({ onOpenResume }) {
                 <Award size={17} className="glass-card-icon" />
               </div>
               <div className="glass-card-content">
-                <h4 className="glass-card-title">Certifications</h4>
+                <h3 className="glass-card-title">Certifications</h3>
                 <div className="glass-card-primary">Oracle Cloud | Oracle APEX</div>
                 <div className="glass-card-sub">AI & Data Analytics</div>
               </div>
@@ -97,7 +97,7 @@ export default function About({ onOpenResume }) {
                 <MapPin size={17} className="glass-card-icon" />
               </div>
               <div className="glass-card-content">
-                <h4 className="glass-card-title">Location</h4>
+                <h3 className="glass-card-title">Location</h3>
                 <div className="glass-card-primary">{personalInfo.contact.location}</div>
               </div>
             </div>

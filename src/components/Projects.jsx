@@ -132,18 +132,10 @@ export default function Projects({ onSelectProject }) {
             const CatIcon = meta.categoryBadge.icon;
 
             return (
-              <div
+              <article
                 key={project.id}
                 className="project-neon-card"
                 onClick={() => onSelectProject(project)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectProject(project);
-                  }
-                }}
               >
                 {/* Left Thumbnail Box */}
                 <div className="project-neon-thumb-box">
@@ -152,6 +144,8 @@ export default function Projects({ onSelectProject }) {
                     alt={meta.cardTitle}
                     className="project-neon-thumb-img"
                     loading="lazy"
+                    width="88"
+                    height="88"
                   />
                 </div>
 
@@ -280,7 +274,7 @@ export default function Projects({ onSelectProject }) {
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

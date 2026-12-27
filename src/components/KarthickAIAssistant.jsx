@@ -383,7 +383,7 @@ export default function KarthickAIAssistant() {
             aria-labelledby="ai-modal-title"
           >
             {/* Top Bar Header */}
-            <header className="ai-modal-header">
+            <div className="ai-modal-header">
               <div className="ai-brand-group">
                 <div className="ai-brand-icon-box">
                   <Sparkles size={15} className="text-electric" />
@@ -418,7 +418,7 @@ export default function KarthickAIAssistant() {
                   <X size={17} />
                 </button>
               </div>
-            </header>
+            </div>
 
             {/* Modal Body */}
             <div className="ai-modal-body">
@@ -618,34 +618,37 @@ export default function KarthickAIAssistant() {
                   <span className="capability-tag">Voice output</span>
                 </div>
 
-                {/* Text Fallback Input Bar */}
-                <form className="ai-text-input-form" onSubmit={handleTextSubmit}>
-                  <input
-                    type="text"
-                    className="ai-text-field"
-                    placeholder="Or type a question about Karthick..."
-                    value={textQuery}
-                    onChange={(e) => setTextQuery(e.target.value)}
-                    aria-label="Type question about Karthick's resume"
-                  />
-                  <button
-                    type="submit"
-                    className="ai-text-send-btn"
-                    disabled={!textQuery.trim()}
-                    aria-label="Send question"
-                  >
-                    <Send size={15} />
-                  </button>
-                </form>
               </div>
             </div>
 
+            {/* Pinned Text Fallback Input Bar */}
+            <div className="ai-modal-input-bar">
+              <form className="ai-text-input-form" onSubmit={handleTextSubmit}>
+                <input
+                  type="text"
+                  className="ai-text-field"
+                  placeholder="Or type a question about Karthick..."
+                  value={textQuery}
+                  onChange={(e) => setTextQuery(e.target.value)}
+                  aria-label="Type question about Karthick's resume"
+                />
+                <button
+                  type="submit"
+                  className="ai-text-send-btn"
+                  disabled={!textQuery.trim()}
+                  aria-label="Send question"
+                >
+                  <Send size={15} />
+                </button>
+              </form>
+            </div>
+
             {/* Modal Footer */}
-            <footer className="ai-modal-footer">
+            <div className="ai-modal-footer">
               <span className="footer-powered-text">
                 Powered by Karthick Resume AI
               </span>
-            </footer>
+            </div>
           </div>
         </div>
       )}

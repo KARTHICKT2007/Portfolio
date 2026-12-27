@@ -14,7 +14,7 @@
 
   /* Extended Futuristic Tones */
   --color-text-muted: #B3A8CA;
-  --color-text-dim: #7C7392;
+  --color-text-dim: #988EB3;
   --color-border: rgba(139, 92, 246, 0.18);
   --color-border-glow: rgba(167, 139, 250, 0.45);
   --color-card-bg: rgba(18, 13, 31, 0.85);
@@ -55,7 +55,7 @@
   --color-light-violet: #6D28D9;
   --color-text: #170D2B;
   --color-text-muted: #564F6B;
-  --color-text-dim: #7B7293;
+  --color-text-dim: #5F5675;
   --color-border: rgba(124, 58, 237, 0.2);
   --color-border-glow: rgba(124, 58, 237, 0.4);
   --color-card-bg: rgba(255, 255, 255, 0.9);
@@ -104,6 +104,40 @@ body {
 
 img, svg, video, canvas {
   max-width: 100%;
+}
+
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-light-violet);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 5000;
+  background: var(--color-electric-purple);
+  color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom Selection */

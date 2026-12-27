@@ -51,6 +51,9 @@ export default function App() {
 
         {/* Main Layout */}
         <div className="portfolio-wrapper">
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
           <Navbar theme={theme} toggleTheme={toggleTheme} />
 
           <main id="main-content">

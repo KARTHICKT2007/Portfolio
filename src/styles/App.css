@@ -1073,7 +1073,7 @@
 }
 
 /* Responsive Visibility Switch */
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .mobile-top-header {
     display: none !important;
   }
@@ -1085,7 +1085,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .desktop-pill-wrapper {
     display: none !important;
   }
@@ -4194,6 +4194,13 @@
   position: relative;
   z-index: 10;
   margin-top: auto;
+  padding-bottom: 96px;
+}
+
+@media (max-width: 959px) {
+  .footer-container {
+    padding-bottom: 104px;
+  }
 }
 
 .footer-content {
@@ -4359,9 +4366,9 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 959px) {
   .back-to-top-btn {
-    bottom: 5.2rem;
+    bottom: 84px;
     right: clamp(0.75rem, 3vw, 1.25rem);
     width: 44px;
     height: 44px;
@@ -6643,7 +6650,7 @@ section[id],
   position: fixed;
   top: 1.5rem;
   right: 1.5rem;
-  z-index: 3500;
+  z-index: 1050;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -6860,6 +6867,37 @@ a.btn:active,
 
 [data-theme="light"] .toast-message-text {
   color: #1E293B;
+}
+
+/* Ensure keyboard focus rings are always visible */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-light-violet) !important;
+  outline-offset: 3px;
+}
+
+/* Enforce >= 44x44px touch targets on mobile & tablet (< 960px) */
+@media (max-width: 959px) {
+  .mobile-dock-btn,
+  .mobile-theme-btn,
+  .capsule-sound-btn,
+  .sound-only-btn,
+  .project-neon-arrow-btn,
+  .copy-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mobile-top-hire-btn,
+  .projects-filter-pill,
+  .project-card-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Reduced Motion Support */
